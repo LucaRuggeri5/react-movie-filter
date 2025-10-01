@@ -1,0 +1,22 @@
+const filmList = [
+    { title: "Inception", genre: "Fantascienza" },
+    { title: "Il Padrino", genre: "Drammatico" },
+    { title: "Titanic", genre: "Romantico" },
+    { title: "Batman", genre: "Azione" },
+    { title: "Interstellar", genre: "Fantascienza" },
+    { title: "Pulp Fiction", genre: "Thriller" },
+    { title: "Parasite", genre: "Drammatico" },
+    { title: "Arancia Meccanica", genre: "Drammatico" },
+    { title: "La La Land", genre: "Musical" },
+    { title: "Il Signore degli Anelli: La Compagnia dell'Anello", genre: "Fantasy" },
+    { title: "Matrix", genre: "Fantascienza" },
+    { title: "Fight Club", genre: "Drammatico" },
+    { title: "Forrest Gump", genre: "Drammatico" },
+    { title: "Mad Max: Fury Road", genre: "Azione" },
+    { title: "Seven", genre: "Thriller" },
+    { title: "L'Attimo Fuggente", genre: "Drammatico" },
+    { title: "Il Labirinto del Fauno", genre: "Fantasy" },
+    { title: "Toy Story", genre: "Animazione" },
+    { title: "Notting Hill", genre: "Commedia" },
+    { title: "Psycho", genre: "Horror" }
+];
