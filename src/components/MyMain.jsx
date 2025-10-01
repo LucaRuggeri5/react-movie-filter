@@ -2,36 +2,50 @@ import { useState, useEffect } from 'react'
 
 function MyMain() {
 
-    const filmList = ['inception', 'shutter island', 'island dom'];
+    const filmList = [
+        { title: 'Inception', genre: 'Fantascienza' },
+        { title: 'Il Padrino', genre: 'Thriller' },
+        { title: 'Titanic', genre: 'Romantico' },
+        { title: 'Batman', genre: 'Azione' },
+        { title: 'Interstellar', genre: 'Fantascienza' },
+        { title: 'Pulp Fiction', genre: 'Thriller' },
+    ];
 
 
-    const [tasks] = useState(filmList);
-    const [filteredTasks, setFilteredTasks] = useState(filmList);
-    const [search, setSearch] = useState("");
+    const [movies] = useState(filmList);
+    const [filteredMovies, setFilteredMovies] = useState([]);
+    const [search] = useState("");
+    const [select, setSelect] = useState("seleziona")
 
     useEffect(() => {
-        setFilteredTasks(
-            tasks.filter(task => {
-                return task.toLowerCase().includes(search.toLowerCase().trim())
-            })
-        );
-    }, [search, tasks]);
+        if (select === "seleziona" || select === "") {
+            setFilteredMovies(movies);
+        } else {
+            setFilteredMovies(
+                movies.filter(movie => movie.genre === select)
+            )
+        }
+    }, [search, movies, select]);
 
     return (
         <>
+            <form>
+                <label htmlFor="">Scegli un Genere:</label>
+                <select name="genres" value={select} onChange={(e) => { setSelect(e.target.value) }}>
+                    <option value="seleziona">Scegli opzione</option>
+                    <option value="Fantascienza">Fantascienza</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Romantico">Romantico</option>
+                    <option value="Azione">Azione</option>
+                </select>
+            </form>
             <ul>
-                {filteredTasks.map((task, index) => (
+                {filteredMovies.map((movie, index) => (
                     <li
-                        key={index}>{task}
+                        key={index}>{movie.title}
                     </li>
                 ))}
             </ul>
-
-            <input type="text"
-                placeholder='Cerca'
-                value={search}
-                onChange={(e) => { setSearch(e.target.value) }}
-            />
         </>
     )
 
